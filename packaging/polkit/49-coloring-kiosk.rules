@@ -1,0 +1,12 @@
+/* Allow the coloring-kiosk daemon (root) path is already root.
+   Also allow the kid session wrapper helper to request power-off via
+   org.freedesktop.login1 when invoked through the package helper. */
+
+polkit.addRule(function (action, subject) {
+  if (
+    action.id.indexOf("org.freedesktop.login1.power-off") === 0 &&
+    subject.user === "coloring-kiosk"
+  ) {
+    return polkit.Result.YES;
+  }
+});

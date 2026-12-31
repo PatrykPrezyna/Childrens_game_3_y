@@ -1,0 +1,7 @@
+# Managed by coloring-kiosk — auto-start kiosk on tty1 / graphical seat.
+if [[ -z "${COLORING_KIOSK_STARTED:-}" ]]; then
+  if [[ "$(tty 2>/dev/null || true)" == "/dev/tty1" ]] || [[ -n "${XDG_SESSION_TYPE:-}" ]]; then
+    export COLORING_KIOSK_STARTED=1
+    exec /usr/local/bin/coloring-kiosk-session
+  fi
+fi

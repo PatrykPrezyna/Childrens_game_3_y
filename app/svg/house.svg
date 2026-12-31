@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="House">
+  <rect class="region" data-region="sky" x="0" y="0" width="800" height="600" fill="#ffffff"/>
+  <ellipse class="region" data-region="sun" cx="140" cy="120" rx="55" ry="55" fill="#ffffff"/>
+  <rect class="region" data-region="grass" x="0" y="470" width="800" height="130" fill="#ffffff"/>
+  <path class="region" data-region="roof" d="M180 290 L400 120 L620 290 Z" fill="#ffffff"/>
+  <rect class="region" data-region="wall" x="220" y="290" width="360" height="220" fill="#ffffff"/>
+  <rect class="region" data-region="door" x="360" y="380" width="80" height="130" fill="#ffffff"/>
+  <rect class="region" data-region="window-left" x="260" y="330" width="70" height="70" fill="#ffffff"/>
+  <rect class="region" data-region="window-right" x="470" y="330" width="70" height="70" fill="#ffffff"/>
+  <rect class="region" data-region="chimney" x="500" y="160" width="50" height="90" fill="#ffffff"/>
+</svg>

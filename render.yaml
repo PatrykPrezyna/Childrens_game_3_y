@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: coloring-kiosk-demo
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: PYTHONPATH=daemon python3 -m coloring_kiosk.server --demo --static app
+    healthCheckPath: /api/health
+    envVars:
+      - key: COLORING_KIOSK_DEMO
+        value: "1"
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: PYTHONUNBUFFERED
+        value: "1"

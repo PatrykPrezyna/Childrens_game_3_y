@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Cat">
+  <rect class="region" data-region="sky" x="0" y="0" width="800" height="600" fill="#ffffff"/>
+  <ellipse class="region" data-region="body" cx="400" cy="380" rx="170" ry="130" fill="#ffffff"/>
+  <circle class="region" data-region="head" cx="400" cy="220" r="110" fill="#ffffff"/>
+  <path class="region" data-region="ear-left" d="M310 160 L330 70 L380 150 Z" fill="#ffffff"/>
+  <path class="region" data-region="ear-right" d="M490 160 L470 70 L420 150 Z" fill="#ffffff"/>
+  <ellipse class="region" data-region="belly" cx="400" cy="400" rx="90" ry="70" fill="#ffffff"/>
+  <path class="region" data-region="tail" d="M560 400 C650 360 690 280 640 220 C620 250 600 300 560 360 Z" fill="#ffffff"/>
+  <circle cx="365" cy="210" r="10" fill="#222"/>
+  <circle cx="435" cy="210" r="10" fill="#222"/>
+  <path d="M390 245 Q400 260 410 245" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round"/>
+</svg>

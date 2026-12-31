@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="color-scheme" content="light" />
+  <title>Coloring Time</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <main id="stage" class="stage" aria-label="Coloring page">
+      <div id="picture-frame" class="picture-frame"></div>
+    </main>
+
+    <nav id="palette" class="palette" aria-label="Colors"></nav>
+
+    <div id="demo-hotspot" class="demo-hotspot hidden" aria-hidden="true"></div>
+    <p id="demo-banner" class="demo-banner hidden">Demo · hold the top-right corner · PIN 1234</p>
+
+    <div id="celebration" class="overlay celebration hidden" aria-hidden="true">
+      <div class="burst" aria-hidden="true"></div>
+      <div class="celebration-message">Yay!</div>
+    </div>
+
+    <div id="sleep-overlay" class="overlay sleep hidden" aria-hidden="true">
+      <div class="moon" aria-hidden="true"></div>
+      <div class="sleep-stars" aria-hidden="true"></div>
+    </div>
+
+    <div id="tomorrow-overlay" class="overlay tomorrow hidden" aria-hidden="true">
+      <div class="sunrise" aria-hidden="true"></div>
+      <button type="button" id="demo-play-again" class="demo-play-again hidden">Play again</button>
+    </div>
+
+    <div id="parent-gate" class="overlay parent-gate hidden" aria-hidden="true">
+      <form id="pin-form" class="parent-card" autocomplete="off">
+        <div class="pin-dots" id="pin-dots" aria-hidden="true"></div>
+        <input id="pin-input" class="pin-input" type="password" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="PIN" />
+        <div class="pin-pad" id="pin-pad"></div>
+        <p id="pin-error" class="pin-error hidden">Try again</p>
+        <button type="button" id="pin-cancel" class="text-btn">Cancel</button>
+      </form>
+    </div>
+
+    <div id="parent-panel" class="overlay parent-panel hidden" aria-hidden="true">
+      <section class="parent-card parent-wide">
+        <h1 class="parent-title">Parent</h1>
+        <p class="parent-hint">Time left today: <span id="parent-remaining">—</span></p>
+
+        <label class="field">
+          Daily limit (minutes)
+          <input id="daily-minutes" type="number" min="1" max="600" step="1" />
+        </label>
+        <label class="field">
+          Weekly limit (hours)
+          <input id="weekly-hours" type="number" min="0.25" max="40" step="0.25" />
+        </label>
+        <button type="button" id="save-limits" class="primary-btn">Save limits</button>
+
+        <div class="row">
+          <button type="button" id="extend-5" class="primary-btn">+5 min</button>
+          <button type="button" id="extend-15" class="primary-btn">+15 min</button>
+        </div>
+
+        <label class="field">
+          New PIN (4–8 digits)
+          <input id="new-pin" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" />
+        </label>
+        <button type="button" id="change-pin" class="primary-btn">Change PIN</button>
+
+        <div class="row">
+          <button type="button" id="demo-reset" class="primary-btn hidden">Reset demo time</button>
+          <button type="button" id="exit-kiosk" class="danger-btn">Exit kiosk</button>
+          <button type="button" id="parent-close" class="text-btn">Close</button>
+        </div>
+        <p id="parent-status" class="parent-status" role="status"></p>
+      </section>
+    </div>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
