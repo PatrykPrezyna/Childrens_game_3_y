@@ -130,8 +130,9 @@ body {
   z-index: 40;
 }
 
+.hidden,
 .overlay.hidden {
-  display: none;
+  display: none !important;
 }
 
 .celebration {
