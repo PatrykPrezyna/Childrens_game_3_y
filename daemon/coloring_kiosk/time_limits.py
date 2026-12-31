@@ -171,6 +171,15 @@ class TimeLimitTracker:
             self._write(data)
             return self._snapshot(data)
 
+    def reset_usage(self) -> UsageSnapshot:
+        """Clear usage and bonus time (demo reset / new browser session)."""
+        with self._lock:
+            data = self._default_state()
+            self._write(data)
+            if self._session_active:
+                self._last_tick = datetime.now(timezone.utc)
+            return self._snapshot(data)
+
     def reset_usage_for_tests(self, daily_used: int = 0, weekly_used: int = 0) -> None:
         """Test helper: force usage counters."""
         with self._lock:

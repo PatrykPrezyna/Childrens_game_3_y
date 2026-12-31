@@ -15,6 +15,9 @@
 
     <nav id="palette" class="palette" aria-label="Colors"></nav>
 
+    <div id="demo-hotspot" class="demo-hotspot hidden" aria-hidden="true"></div>
+    <p id="demo-banner" class="demo-banner hidden">Demo · hold the top-right corner · PIN 1234</p>
+
     <div id="celebration" class="overlay celebration hidden" aria-hidden="true">
       <div class="burst" aria-hidden="true"></div>
       <div class="celebration-message">Yay!</div>
@@ -27,6 +30,7 @@
 
     <div id="tomorrow-overlay" class="overlay tomorrow hidden" aria-hidden="true">
       <div class="sunrise" aria-hidden="true"></div>
+      <button type="button" id="demo-play-again" class="demo-play-again hidden">Play again</button>
     </div>
 
     <div id="parent-gate" class="overlay parent-gate hidden" aria-hidden="true">
@@ -66,6 +70,7 @@
         <button type="button" id="change-pin" class="primary-btn">Change PIN</button>
 
         <div class="row">
+          <button type="button" id="demo-reset" class="primary-btn hidden">Reset demo time</button>
           <button type="button" id="exit-kiosk" class="danger-btn">Exit kiosk</button>
           <button type="button" id="parent-close" class="text-btn">Close</button>
         </div>

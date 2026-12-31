@@ -1,4 +1,4 @@
-import { getTime, startSession } from "./api.js";
+import { getMode, getTime, resetDemo, startSession } from "./api.js";
 import { playCelebration, playFillPop } from "./audio.js";
 import { createParentControls } from "./parent.js";
 import { COLORS, PICTURES } from "./pictures.js";
@@ -8,17 +8,14 @@ const palette = document.getElementById("palette");
 const celebration = document.getElementById("celebration");
 const sleepOverlay = document.getElementById("sleep-overlay");
 const tomorrowOverlay = document.getElementById("tomorrow-overlay");
+const demoBanner = document.getElementById("demo-banner");
+const demoPlayAgain = document.getElementById("demo-play-again");
 
 let selectedColor = COLORS[0];
 let pictureIndex = 0;
 let fillable = [];
 let shuttingDown = false;
-
-createParentControls({
-  onOpenChange() {
-    /* cursor stays available while parent UI is open */
-  },
-});
+let demoMode = false;
 
 function show(el, on) {
   el.classList.toggle("hidden", !on);
@@ -84,14 +81,18 @@ function celebrateAndNext() {
 }
 
 async function pollTime() {
-  if (shuttingDown) return;
   try {
     const { ok, data } = await getTime();
     if (!ok) return;
     if (data.exhausted) {
       shuttingDown = true;
+      show(sleepOverlay, false);
       show(tomorrowOverlay, true);
       return;
+    }
+    if (shuttingDown && demoMode) {
+      shuttingDown = false;
+      show(tomorrowOverlay, false);
     }
     if (data.warn) {
       show(sleepOverlay, true);
@@ -128,13 +129,29 @@ function hardenUi() {
 }
 
 async function boot() {
-  hardenUi();
+  const mode = await getMode();
+  demoMode = Boolean(mode.data?.demo);
+  createParentControls({ demo: demoMode });
+  if (demoMode) {
+    document.body.classList.add("demo");
+    demoBanner.classList.remove("hidden");
+    demoPlayAgain.classList.remove("hidden");
+    demoPlayAgain.addEventListener("click", async () => {
+      await resetDemo();
+      window.location.reload();
+    });
+  } else {
+    document.body.classList.add("kiosk");
+    hardenUi();
+  }
+
   buildPalette();
   await startSession();
   const { data } = await getTime();
   if (data?.exhausted) {
     shuttingDown = true;
     show(tomorrowOverlay, true);
+    window.setInterval(pollTime, 2000);
     return;
   }
   await loadPicture(0);

@@ -3,6 +3,7 @@
 async function request(path, options = {}) {
   const res = await fetch(path, {
     cache: "no-store",
+    credentials: "same-origin",
     ...options,
     headers: {
       "Content-Type": "application/json",
@@ -18,8 +19,16 @@ async function request(path, options = {}) {
   return { ok: res.ok, status: res.status, data };
 }
 
+export function getMode() {
+  return request("/api/mode");
+}
+
 export function getTime() {
   return request("/api/time");
+}
+
+export function resetDemo() {
+  return request("/api/demo/reset", { method: "POST", body: "{}" });
 }
 
 export function startSession() {

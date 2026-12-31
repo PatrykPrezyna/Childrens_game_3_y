@@ -2,13 +2,13 @@
 
 A locked-down **local Ubuntu laptop kiosk** for a 3-year-old: full-screen coloring, a secret parent PIN screen, and daily/weekly play-time limits that gently end the session and power off the machine.
 
-This is **not** a hosted web app. The UI is a small local HTML/SVG/JS page served by a root-owned daemon on `127.0.0.1` only.
+The production target is a **local Ubuntu kiosk**. The UI is a small HTML/SVG/JS page served by a daemon. A separate **demo mode** can run the same app as a public web preview (for example on Render) without kiosk lockdown or power-off.
 
 ## Features (v1)
 
 - **Kiosk lockdown** — dedicated `kid` user, GDM autologin, `cage` Wayland compositor + Chromium kiosk (no desktop chrome). Soft power key ignored via `logind`. Common browser shortcuts blocked in-page.
 - **Coloring** — big color swatches, four simple SVG pictures (cat, house, car, sunflower). Tap a color, tap a region. Celebration animation + sound when a picture is finished.
-- **Parent controls** — `Ctrl+Shift+Alt+P`, then PIN. Exit kiosk, change PIN, set daily/weekly limits, extend time (+5 / +15 min). PIN stored as bcrypt.
+- **Parent controls** — `Ctrl+Shift+Alt+P`, then PIN. Exit kiosk, change PIN, set daily/weekly limits, extend time (+5 / +15 min). PIN stored as a scrypt hash.
 - **Time limits** — root systemd daemon tracks usage (default **30 min/day**, **2 h/week**). Near the limit: “time to sleep” animation, then power-off. If already exhausted: short “come back tomorrow” screen, then power-off.
 
 ## Requirements
@@ -88,7 +88,43 @@ coloring-kiosk-daemon \
   --host 127.0.0.1 --port 8765 -v
 ```
 
-Open `http://127.0.0.1:8765/` locally for UI work. Do not expose this port on a network.
+Open `http://127.0.0.1:8765/` locally for UI work. Do not expose the kiosk daemon on a network.
+
+## Public demo (Render or any host)
+
+Demo mode is for trying the coloring UI in a normal browser, including a phone. It is **not** the locked-down kiosk.
+
+```bash
+COLORING_KIOSK_DEMO=1 PYTHONPATH=daemon python3 -m coloring_kiosk.server --demo --static app
+```
+
+Or: `PYTHONPATH=daemon python3 -m coloring_kiosk.server --demo --static app --host 0.0.0.0 --port 8765`
+
+Demo behavior:
+
+- Listens on `0.0.0.0` and `$PORT` (Render sets `PORT`)
+- Config and usage live under a writable temp dir (`COLORING_KIOSK_DEMO_DIR` or `/tmp/coloring-kiosk-demo`)
+- Default PIN `1234`
+- Power-off is dry-run only; **Exit kiosk** is a no-op
+- Each browser gets its own short play timer (3 min / 10 min) so one visitor cannot lock out another
+- Sleep and “come back tomorrow” screens still appear; use **Play again**, or parent **Reset demo time**
+- Open the parent PIN pad by holding the **top-right corner for 3 seconds** (phones have no keyboard combo). The keyboard combo still works.
+
+### Render web service settings
+
+| Setting | Value |
+|---------|--------|
+| Runtime | Python 3 |
+| Root Directory | *(leave empty — repository root)* |
+| Build Command | `pip install -r requirements.txt` |
+| Start Command | `PYTHONPATH=daemon python3 -m coloring_kiosk.server --demo --static app` |
+| Plan | Free |
+| Health Check Path | `/api/health` |
+| Env | `COLORING_KIOSK_DEMO=1` |
+
+`render.yaml` in this repo matches those values. The runtime is stdlib-only, so the build is effectively a no-op.
+
+Demo limits: Render’s disk is ephemeral, free services spin down when idle, PIN changes and timers reset on restart, and there is no kiosk lockdown, autologin, or real shutdown.
 
 ## Branching & releases
 

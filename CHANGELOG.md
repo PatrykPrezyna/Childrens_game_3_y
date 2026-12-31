@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Ubuntu installer / uninstaller (kid user, GDM autologin, cage session, systemd, polkit).
 - GitHub Actions CI and tag-based release tarball workflow.
 - Git Flow documentation in CONTRIBUTING.md.
+- Public demo mode (`--demo` / `COLORING_KIOSK_DEMO=1`) and `render.yaml` for a Render web preview.
 
 ## [1.0.0] - TBD
 

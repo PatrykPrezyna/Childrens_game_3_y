@@ -46,7 +46,7 @@ body {
   background: linear-gradient(180deg, var(--sky-top), var(--sky-bottom));
 }
 
-body {
+body.kiosk {
   cursor: none;
 }
 
@@ -223,6 +223,9 @@ body {
   backdrop-filter: blur(6px);
   z-index: 50;
   cursor: auto;
+  overflow: auto;
+  align-items: start;
+  padding: 16px 0 32px;
 }
 
 .parent-card {
@@ -421,9 +424,61 @@ body {
   }
 }
 
+.demo-hotspot {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 72px;
+  height: 72px;
+  z-index: 30;
+}
+
+.demo-banner {
+  position: fixed;
+  left: 50%;
+  top: 8px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 250, 240, 0.88);
+  font-size: 0.85rem;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.demo-play-again {
+  margin-top: 28px;
+  font-family: var(--font-ui);
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 16px;
+  padding: 14px 22px;
+  background: #fffaf0;
+  color: var(--ink);
+}
+
 @media (max-width: 700px) {
   .picture-frame {
-    height: min(62vh, 92vw);
+    width: min(94vw, 94vh);
+    height: min(58vh, 94vw);
     border-radius: 18px;
+  }
+
+  .palette {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .parent-card,
+  .parent-wide {
+    width: min(520px, 94vw);
+    margin: 12px auto;
+  }
+}
+
+@media (max-height: 700px) and (orientation: portrait) {
+  .picture-frame {
+    height: min(54vh, 94vw);
   }
 }

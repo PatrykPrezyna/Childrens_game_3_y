@@ -5,10 +5,11 @@ import {
   parentLogin,
   parentLogout,
   parentStatus,
+  resetDemo,
   saveLimits,
 } from "./api.js";
 
-export function createParentControls({ onOpenChange }) {
+export function createParentControls({ onOpenChange, demo = false } = {}) {
   const gate = document.getElementById("parent-gate");
   const panel = document.getElementById("parent-panel");
   const pinInput = document.getElementById("pin-input");
@@ -143,12 +144,54 @@ export function createParentControls({ onOpenChange }) {
     if (ok) document.getElementById("new-pin").value = "";
   });
 
+  const demoResetBtn = document.getElementById("demo-reset");
+  if (demo) {
+    demoResetBtn.classList.remove("hidden");
+    demoResetBtn.addEventListener("click", async () => {
+      const { ok } = await resetDemo();
+      statusEl.textContent = ok ? "Demo time reset" : "Reset failed";
+      if (ok) window.location.reload();
+    });
+  }
+
   document.getElementById("exit-kiosk").addEventListener("click", async () => {
-    const { ok } = await exitKiosk(token);
+    const { ok, data } = await exitKiosk(token);
+    if (demo) {
+      statusEl.textContent = ok ? "Demo mode — exit does nothing" : "Exit failed";
+      return;
+    }
     statusEl.textContent = ok
-      ? "Exit requested — returning to login…"
+      ? data.message === "demo_noop"
+        ? "Demo mode — exit does nothing"
+        : "Exit requested — returning to login…"
       : "Exit failed (is the session wrapper installed?)";
   });
+
+  if (demo) {
+    const hotspot = document.getElementById("demo-hotspot");
+    hotspot.classList.remove("hidden");
+    let holdTimer = 0;
+    const clearHold = () => {
+      if (holdTimer) {
+        window.clearTimeout(holdTimer);
+        holdTimer = 0;
+      }
+    };
+    const startHold = (ev) => {
+      ev.preventDefault();
+      clearHold();
+      holdTimer = window.setTimeout(() => {
+        holdTimer = 0;
+        if (panel.classList.contains("hidden") && gate.classList.contains("hidden")) {
+          setGate(true);
+        }
+      }, 3000);
+    };
+    hotspot.addEventListener("pointerdown", startHold);
+    hotspot.addEventListener("pointerup", clearHold);
+    hotspot.addEventListener("pointerleave", clearHold);
+    hotspot.addEventListener("pointercancel", clearHold);
+  }
 
   window.addEventListener("keydown", (e) => {
     if (e.key === "Control") combo.ctrl = true;

@@ -17,7 +17,7 @@ def test_validate_pin_format() -> None:
 
 def test_hash_and_verify_roundtrip() -> None:
     hashed = hash_pin("2468")
-    assert hashed.startswith("$2")
+    assert hashed.startswith("scrypt$")
     assert verify_pin("2468", hashed)
     assert not verify_pin("2469", hashed)
     assert not verify_pin("", hashed)
