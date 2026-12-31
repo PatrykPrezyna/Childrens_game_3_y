@@ -1,0 +1,18 @@
+#!/bin/bash
+# Re-enable GDM automatic login into the kid kiosk session.
+set -euo pipefail
+KID_USER="${KID_USER:-kid}"
+CUSTOM=/etc/gdm3/custom.conf
+if [[ ! -f "$CUSTOM" ]]; then
+  exit 0
+fi
+if grep -q '^AutomaticLoginEnable=' "$CUSTOM"; then
+  sed -i 's/^AutomaticLoginEnable=.*/AutomaticLoginEnable=true/' "$CUSTOM"
+else
+  sed -i "/^\[daemon\]/a AutomaticLoginEnable=true" "$CUSTOM"
+fi
+if grep -q '^AutomaticLogin=' "$CUSTOM"; then
+  sed -i "s/^AutomaticLogin=.*/AutomaticLogin=${KID_USER}/" "$CUSTOM"
+else
+  sed -i "/^\[daemon\]/a AutomaticLogin=${KID_USER}" "$CUSTOM"
+fi

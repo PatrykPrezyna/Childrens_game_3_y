@@ -1,0 +1,10 @@
+{
+  "pin_hash": "REPLACE_WITH_BCRYPT_HASH",
+  "daily_seconds": 1800,
+  "weekly_seconds": 7200,
+  "warn_before_seconds": 60,
+  "listen_host": "127.0.0.1",
+  "listen_port": 8765,
+  "power_off_command": ["systemctl", "poweroff"],
+  "dry_run_power": false
+}

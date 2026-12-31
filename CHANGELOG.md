@@ -9,7 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Initial project scaffolding (README, LICENSE, CONTRIBUTING, Git Flow docs).
+- Coloring kiosk web UI (SVG pictures, palette, celebration).
+- Root-owned daemon with bcrypt PIN, daily/weekly time limits, parent API.
+- Ubuntu installer / uninstaller (kid user, GDM autologin, cage session, systemd, polkit).
+- GitHub Actions CI and tag-based release tarball workflow.
+- Git Flow documentation in CONTRIBUTING.md.
 
 ## [1.0.0] - TBD
 
