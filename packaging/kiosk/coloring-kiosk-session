@@ -1,0 +1,85 @@
+#!/bin/bash
+# Kid session entrypoint: Wayland kiosk compositor + browser only.
+set -euo pipefail
+
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+mkdir -p "$XDG_RUNTIME_DIR"
+chmod 700 "$XDG_RUNTIME_DIR"
+
+URL="http://127.0.0.1:8765/"
+EXIT_FLAG="/run/coloring-kiosk/exit-requested"
+BROWSER_BIN=""
+
+for candidate in chromium-browser chromium google-chrome google-chrome-stable; do
+  if command -v "$candidate" >/dev/null 2>&1; then
+    BROWSER_BIN="$(command -v "$candidate")"
+    break
+  fi
+done
+
+if [[ -z "$BROWSER_BIN" ]]; then
+  echo "No Chromium/Chrome browser found" >&2
+  sleep 10
+  exit 1
+fi
+
+# Wait for local daemon
+for _ in $(seq 1 60); do
+  if curl -fsS "$URL/api/health" >/dev/null 2>&1 || curl -fsS "$URL" >/dev/null 2>&1; then
+    break
+  fi
+  sleep 0.5
+done
+
+rm -f "$EXIT_FLAG" 2>/dev/null || true
+
+# Disable VT switching where possible (requires root capabilities; best-effort).
+if command -v kbd_mode >/dev/null 2>&1; then
+  sudo -n kbd_mode -s 2>/dev/null || true
+fi
+
+BROWSER_ARGS=(
+  --kiosk
+  --noerrdialogs
+  --disable-infobars
+  --disable-session-crashed-bubble
+  --disable-restore-session-state
+  --no-first-run
+  --check-for-update-interval=31536000
+  --disable-features=TranslateUI
+  --autoplay-policy=no-user-gesture-required
+  --start-fullscreen
+  "$URL"
+)
+
+# cage: Wayland kiosk compositor — single app, no desktop chrome.
+if command -v cage >/dev/null 2>&1; then
+  # Parent exit: session script watches for exit flag and leaves cage.
+  (
+    while true; do
+      if [[ -f "$EXIT_FLAG" ]]; then
+        pkill -u "$(id -un)" -f "$BROWSER_BIN" 2>/dev/null || true
+        pkill -u "$(id -un)" cage 2>/dev/null || true
+        break
+      fi
+      sleep 1
+    done
+  ) &
+  WATCH_PID=$!
+  cage -s -- "$BROWSER_BIN" "${BROWSER_ARGS[@]}" || true
+  kill "$WATCH_PID" 2>/dev/null || true
+else
+  # Fallback without cage (less locked down).
+  export DISPLAY="${DISPLAY:-:0}"
+  "$BROWSER_BIN" "${BROWSER_ARGS[@]}" || true
+fi
+
+# If parent requested exit, end the graphical session so GDM/login returns.
+if [[ -f "$EXIT_FLAG" ]]; then
+  rm -f "$EXIT_FLAG" || true
+  loginctl terminate-user "$(id -un)" 2>/dev/null || true
+  exit 0
+fi
+
+# Otherwise restart session loop is handled by display manager / bash_profile.
+exit 0

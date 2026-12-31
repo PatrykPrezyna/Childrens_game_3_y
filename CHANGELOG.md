@@ -7,10 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-31
+
+
 ### Added
 
-- Initial project scaffolding (README, LICENSE, CONTRIBUTING, Git Flow docs).
-
-## [1.0.0] - TBD
-
-Release notes will be filled when cutting `v1.0.0` from `develop`.
+- Coloring kiosk web UI (SVG pictures, palette, celebration).
+- Root-owned daemon with bcrypt PIN, daily/weekly time limits, parent API.
+- Ubuntu installer / uninstaller (kid user, GDM autologin, cage session, systemd, polkit).
+- GitHub Actions CI and tag-based release tarball workflow.
+- Git Flow documentation in CONTRIBUTING.md.
+- Public demo mode (`--demo` / `COLORING_KIOSK_DEMO=1`) and `render.yaml` for a Render web preview.

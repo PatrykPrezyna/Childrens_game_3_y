@@ -1,0 +1,12 @@
+#!/bin/bash
+# Disable GDM automatic login so a parent can reach the greeter / their account.
+set -euo pipefail
+CUSTOM=/etc/gdm3/custom.conf
+if [[ ! -f "$CUSTOM" ]]; then
+  exit 0
+fi
+if grep -q '^AutomaticLoginEnable=' "$CUSTOM"; then
+  sed -i 's/^AutomaticLoginEnable=.*/AutomaticLoginEnable=false/' "$CUSTOM"
+else
+  sed -i "/^\[daemon\]/a AutomaticLoginEnable=false" "$CUSTOM"
+fi

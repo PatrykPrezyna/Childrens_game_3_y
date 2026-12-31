@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Coloring Kiosk
+Comment=Full-screen coloring game for kids
+Exec=/usr/local/bin/coloring-kiosk-session
+Type=Application
+DesktopNames=ColoringKiosk

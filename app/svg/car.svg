@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Car">
+  <rect class="region" data-region="sky" x="0" y="0" width="800" height="600" fill="#ffffff"/>
+  <rect class="region" data-region="road" x="0" y="430" width="800" height="170" fill="#ffffff"/>
+  <path class="region" data-region="body" d="M140 360 L220 280 L520 280 L640 360 L680 360 L680 420 L120 420 L120 360 Z" fill="#ffffff"/>
+  <path class="region" data-region="cabin" d="M250 280 L320 200 L480 200 L540 280 Z" fill="#ffffff"/>
+  <rect class="region" data-region="window" x="330" y="220" width="140" height="55" rx="8" fill="#ffffff"/>
+  <circle class="region" data-region="wheel-left" cx="250" cy="430" r="55" fill="#ffffff"/>
+  <circle class="region" data-region="wheel-right" cx="560" cy="430" r="55" fill="#ffffff"/>
+  <circle cx="250" cy="430" r="22" fill="#ddd" stroke="#222" stroke-width="3"/>
+  <circle cx="560" cy="430" r="22" fill="#ddd" stroke="#222" stroke-width="3"/>
+</svg>

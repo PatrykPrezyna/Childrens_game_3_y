@@ -85,6 +85,12 @@ coloring-kiosk-daemon --config ./packaging/config.example.json --data-dir /tmp/c
 
 Open `http://127.0.0.1:8765/` in a browser. Default PIN in the example config is `1234`.
 
+Public preview (phone-friendly, no power-off):
+
+```bash
+PYTHONPATH=daemon python3 -m coloring_kiosk.server --demo --static app --port 8765
+```
+
 ## Packaging
 
 See `packaging/install.sh` and `README.md` for Ubuntu kiosk installation. Uninstall with `packaging/uninstall.sh`.

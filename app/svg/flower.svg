@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Sunflower">
+  <rect class="region" data-region="sky" x="0" y="0" width="800" height="600" fill="#ffffff"/>
+  <rect class="region" data-region="ground" x="0" y="480" width="800" height="120" fill="#ffffff"/>
+  <rect class="region" data-region="stem" x="385" y="300" width="30" height="200" rx="10" fill="#ffffff"/>
+  <ellipse class="region" data-region="leaf-left" cx="320" cy="400" rx="70" ry="35" transform="rotate(-25 320 400)" fill="#ffffff"/>
+  <ellipse class="region" data-region="leaf-right" cx="480" cy="370" rx="70" ry="35" transform="rotate(30 480 370)" fill="#ffffff"/>
+  <ellipse class="region" data-region="petal-1" cx="400" cy="170" rx="45" ry="80" fill="#ffffff"/>
+  <ellipse class="region" data-region="petal-2" cx="470" cy="200" rx="45" ry="80" transform="rotate(45 470 200)" fill="#ffffff"/>
+  <ellipse class="region" data-region="petal-3" cx="490" cy="270" rx="45" ry="80" transform="rotate(90 490 270)" fill="#ffffff"/>
+  <ellipse class="region" data-region="petal-4" cx="450" cy="330" rx="45" ry="80" transform="rotate(135 450 330)" fill="#ffffff"/>
+  <ellipse class="region" data-region="petal-5" cx="350" cy="330" rx="45" ry="80" transform="rotate(225 350 330)" fill="#ffffff"/>
+  <ellipse class="region" data-region="petal-6" cx="310" cy="270" rx="45" ry="80" transform="rotate(270 310 270)" fill="#ffffff"/>
+  <ellipse class="region" data-region="petal-7" cx="330" cy="200" rx="45" ry="80" transform="rotate(315 330 200)" fill="#ffffff"/>
+  <circle class="region" data-region="center" cx="400" cy="260" r="55" fill="#ffffff"/>
+</svg>
