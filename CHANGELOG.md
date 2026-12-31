@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-31
+
+
 ### Added
 
 - Coloring kiosk web UI (SVG pictures, palette, celebration).
@@ -15,7 +18,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - GitHub Actions CI and tag-based release tarball workflow.
 - Git Flow documentation in CONTRIBUTING.md.
 - Public demo mode (`--demo` / `COLORING_KIOSK_DEMO=1`) and `render.yaml` for a Render web preview.
-
-## [1.0.0] - TBD
-
-Release notes will be filled when cutting `v1.0.0` from `develop`.
